@@ -100,8 +100,6 @@
 .filtros button:hover, .botao:hover { background: var(--linho); }
 .filtros button:active, .botao:active { background: var(--areia); }
 .filtros button[aria-pressed=true] { background: var(--cacau); border-color: var(--cacau); color: var(--papel); }
-.dica { max-width: 44rem; margin-block: var(--e3) var(--e1); font-size: var(--t-p); color: var(--cacau-suave); }
-.dica svg { width: 16px; height: 16px; vertical-align: -3px; color: var(--cacau); }
 
 /* ---- categorias e itens ---- */
 #painel { width: min(100% - 2 * var(--margem), 72rem); padding-block: var(--e3) var(--e5); }
@@ -118,6 +116,8 @@
 .item { border-bottom: 1px solid var(--linha); }
 .linha { display: flex; align-items: center; }
 .linha label { flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: var(--e3); padding-block: var(--e2); cursor: pointer; }
+/* com sugestões, a caixa tem a própria área de toque (48px) e o resto da linha é o botão que abre os links */
+.linha label:has(+ .ver) { flex: none; width: 48px; margin-left: calc(-1 * var(--e3)); padding-left: var(--e3); }
 .linha input { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--borda-controle); border-radius: 7px; background: var(--card); display: grid; place-content: center; cursor: pointer; transition: background-color var(--rapido), border-color var(--rapido); }
 .linha input::after { content: ''; width: 14px; height: 14px; background: var(--papel); clip-path: polygon(12% 46%, 0 60%, 38% 96%, 100% 22%, 86% 8%, 37% 66%); transform: scale(0); transition: transform var(--rapido) var(--saida); }
 .linha label:hover input { border-color: var(--cacau); }
@@ -125,13 +125,15 @@
 .linha input:checked::after { transform: scale(1); }
 /* o que falta em negrito, o que já foi resolvido em tom suave: a lista se lê de relance */
 .nome-item { min-width: 0; overflow-wrap: break-word; font-weight: 700; color: var(--noite); }
-.nome-item small, .linha input:checked + .nome-item, .dispensado .nome-item { font-weight: 400; }
+.nome-item small, .pronto .nome-item, .dispensado .nome-item { font-weight: 400; }
 .nome-item small { display: block; font-size: var(--t-p); line-height: 1.35; color: var(--cacau-suave); }
-.linha input:checked + .nome-item { color: var(--cacau-suave); }
-.linha input:checked + .nome-item > span { text-decoration: line-through; text-decoration-color: var(--ouro); }
+.pronto .nome-item { color: var(--cacau-suave); }
+.pronto .nome-item > span { text-decoration: line-through; text-decoration-color: var(--ouro); }
 
-.ver { flex: none; min-height: 44px; display: inline-flex; align-items: center; gap: var(--e1); padding: 0 var(--e2); border: 0; border-radius: var(--raio); background: none; color: var(--ouro-texto); font-size: var(--t-p); cursor: pointer; }
-.ver:hover { background: var(--linho); color: var(--cacau); }
+.ver { flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: var(--e2); padding: var(--e2) var(--e2) var(--e2) 0; border: 0; border-radius: var(--raio); background: none; font-size: inherit; line-height: inherit; text-align: left; cursor: pointer; }
+.ver .rotulo { flex: none; display: inline-flex; align-items: center; gap: var(--e1); color: var(--ouro-texto); font-size: var(--t-p); }
+.ver:hover { background: var(--linho); }
+.ver:hover .rotulo { color: var(--cacau); }
 .ver svg { width: 16px; height: 16px; transition: transform var(--rapido) var(--saida); }
 .ver[aria-expanded=true] svg { transform: rotate(180deg); }
 
@@ -185,7 +187,6 @@
   .abas .miolo { justify-content: center; gap: var(--e4); }
   .abas button { flex: 0 0 13rem; }
   .filtros { justify-content: center; }
-  .dica { margin-inline: auto; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }

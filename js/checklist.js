@@ -56,6 +56,7 @@ export function criarChecklist({ marcacoes, aoRepetir }) {
   /** mostra na linha se o item está pronto, não é necessário ou falta */
   function pintarItem(li) {
     const s = estado(Number(li.dataset.id));
+    li.classList.toggle('pronto', s === true);
     li.classList.toggle('dispensado', s === 'n');
     $('input', li).checked = s === true;
     $('.nao', li).setAttribute('aria-pressed', String(s === 'n'));
@@ -66,14 +67,15 @@ export function criarChecklist({ marcacoes, aoRepetir }) {
     const id = `i-${lista}-${p.id}`, grupos = sugestoes(p.links, bebe && bebe.sexo);
     const detalhe = [p.qtd && `Quantidade: ${p.qtd}`, p.obs].filter(Boolean).join('. ');
     const caixa = el('input', { type: 'checkbox', id });
-    const linha = el('div', { class: 'linha' }, el('label', { for: id }, caixa,
-      el('span', { class: 'nome-item' }, el('span', {}, p.nome), el('small', { class: 'nota-nao' }, 'Não necessário'),
-        p.necessario ? null : el('small', {}, 'Opcional'), detalhe ? el('small', {}, detalhe) : null)));
+    const nome = el('span', { class: 'nome-item' }, el('span', {}, p.nome), el('small', { class: 'nota-nao' }, 'Não necessário'),
+      p.necessario ? null : el('small', {}, 'Opcional'), detalhe ? el('small', {}, detalhe) : null);
+    /* com sugestões, tocar no produto abre os links e só a caixa marca; sem elas, a linha toda marca */
+    const linha = el('div', { class: 'linha' }, el('label', { for: id }, caixa, grupos.length ? null : nome));
     const li = el('li', { class: 'item', 'data-id': String(p.id) }, linha);
     if (grupos.length) {
-      const ver = el('button', { type: 'button', class: 'ver', 'aria-expanded': 'false', 'aria-controls': id + '-s' },
-        'Sugestões', el('span', { class: 'so-leitor' }, ' para ' + p.nome), icone('seta'));
-      linha.append(ver);
+      caixa.setAttribute('aria-label', p.nome);
+      linha.append(el('button', { type: 'button', class: 'ver', 'aria-expanded': 'false', 'aria-controls': id + '-s' },
+        nome, el('span', { class: 'rotulo' }, 'Sugestões', icone('seta'))));
       const caixaS = el('div', { class: 'sugestoes', id: id + '-s', hidden: true });
       for (const g of grupos) {
         if (g.rotulo) caixaS.append(el('p', {}, g.rotulo));
@@ -168,17 +170,17 @@ export function criarChecklist({ marcacoes, aoRepetir }) {
       const primeira = !pronto;
       pronto = true;
       catalogo = dados.catalogo; bebe = dados.gestante.bebe;
-      $('#dica').hidden = $('#filtros').hidden = false; painel.removeAttribute('aria-busy');
+      $('#filtros').hidden = false; painel.removeAttribute('aria-busy');
       lerRota(); desenhar(primeira);
     },
     carregando() {
       pronto = false; lerRota(); desenhar();
-      $('#dica').hidden = $('#filtros').hidden = true; painel.className = 'miolo categorias'; painel.setAttribute('aria-busy', 'true');
+      $('#filtros').hidden = true; painel.className = 'miolo categorias'; painel.setAttribute('aria-busy', 'true');
       painel.replaceChildren(...[8, 6, 7].map((n) => el('div', { class: 'esqueleto' }, ...Array.from({ length: n }, () => el('i')))));
     },
     erro(msg) {
       pronto = false;
-      $('#dica').hidden = $('#filtros').hidden = true; painel.className = 'miolo'; painel.removeAttribute('aria-busy');
+      $('#filtros').hidden = true; painel.className = 'miolo'; painel.removeAttribute('aria-busy');
       painel.replaceChildren(el('div', { class: 'vazio', role: 'alert' }, el('h2', {}, 'Não consegui abrir sua lista'), el('p', {}, msg),
         el('button', { type: 'button', class: 'botao', 'data-repetir': '' }, 'Tentar de novo')));
     },
