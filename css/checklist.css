@@ -1,0 +1,192 @@
+/* Tela principal: cabeçalho com a logo, a cena noturna com a lua, duas listas e os itens por categoria. */
+.miolo { width: min(100% - 2 * var(--e4), 72rem); margin-inline: auto; }
+
+/* ---- cabeçalho: o mesmo do sistema GuardaLua – Clientes ---- */
+.cabecalho { background: var(--linho); border-bottom: 1px solid var(--linha); }
+.cabecalho .miolo { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--e3); padding-block: var(--e1); }
+.logo { display: block; height: 64px; width: auto; }
+.conta { min-width: 0; }
+.conta > button { display: flex; align-items: center; gap: var(--e1); max-width: 12rem; min-height: 44px; padding: 0 var(--e3); border: 1px solid var(--cacau); border-radius: var(--raio); background: none; font-weight: 700; font-size: var(--t-p); cursor: pointer; transition: background-color var(--rapido); }
+.conta > button:hover, .conta > button[aria-expanded=true] { background: var(--papel); }
+.conta > button:active { background: var(--areia); }
+.conta > button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conta svg { width: 16px; height: 16px; flex: none; }
+/* preso à largura do cabeçalho, e não à do botão: com a letra ampliada, não sai da tela */
+.menu { position: absolute; right: 0; top: calc(50% + 28px); z-index: 3; width: max-content; min-width: min(12rem, 100%); max-width: min(20rem, 100%); padding: var(--e1); border: 1px solid var(--borda-controle); border-radius: var(--raio); background: var(--card); }
+.menu p { padding: var(--e2) var(--e3); font-size: var(--t-p); color: var(--cacau-suave); overflow-wrap: anywhere; }
+.menu button, .menu a { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 var(--e3); border: 0; border-radius: var(--raio); background: none; text-align: left; text-decoration: none; color: inherit; font-weight: 700; font-size: var(--t-p); cursor: pointer; }
+.menu button:hover, .menu a:hover { background: var(--linho); }
+.menu button:active, .menu a:active { background: var(--areia); }
+
+/* ---- a cena: fixa atrás da página toda; a lista passa na frente dela ---- */
+.palco { --lua: 14rem; --alto: 5.5rem; --janela: 7rem; --margem: var(--e2); isolation: isolate; min-height: 100dvh; background: var(--noite); }
+.cena { position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; }
+.paisagem { position: absolute; inset: 0; background: radial-gradient(circle, var(--poeira) 1px, transparent 1.5px) 0 0 / 131px 173px, radial-gradient(circle, var(--poeira-fraca) 1px, transparent 1.5px) 47px 61px / 197px 113px, linear-gradient(var(--noite), var(--cacau) 55%, var(--poente)); }
+.paisagem > * { position: absolute; }
+.lua { width: var(--lua); height: var(--lua); left: calc(50% - var(--lua) / 2); top: var(--alto); }
+.lua .fundo { fill: var(--lua-apagada); }
+.lua .luz { fill: var(--luar); }
+.crateras { fill: var(--areia); opacity: 0.32; }
+.lua .contorno { fill: none; stroke: var(--ouro-claro); stroke-width: 0.6; }
+/* o brilho em volta acompanha a parte cheia (--cheia: 0 a 1, posto pelo checklist.js) */
+.halo { width: calc(var(--lua) * 2.2); height: calc(var(--lua) * 2.2); left: calc(50% - var(--lua) * 1.1); top: calc(var(--alto) - var(--lua) * 0.6); background: radial-gradient(closest-side, var(--ouro-claro) 40%, transparent); opacity: calc(var(--cheia, 0) * 0.42); transition: opacity 700ms var(--saida); }
+
+.estrelas { inset: calc(var(--alto) - var(--e3)) 0 auto; height: var(--janela); }
+.estrela { position: absolute; width: var(--t); height: var(--t); top: var(--y); overflow: visible; fill: var(--ouro-claro); opacity: 0.28; transform: translate(-50%, -50%) scale(0.45); transition: opacity 500ms, transform 700ms var(--saida); }
+.estrela { left: calc(var(--e3) + var(--x) * (50% - var(--lua) / 2 - var(--e5))); }
+.estrela.dir { left: auto; right: calc(var(--e3) + var(--x) * (50% - var(--lua) / 2 - var(--e5))); transform: translate(50%, -50%) scale(0.45); }
+.estrela.acesa { opacity: 1; transform: translate(-50%, -50%); }
+.estrela.dir.acesa { transform: translate(50%, -50%); }
+.cadente { width: 7rem; height: 2px; top: calc(var(--alto) + 1rem); right: 4%; border-radius: 999px; background: linear-gradient(90deg, var(--luar), transparent); opacity: 0; rotate: -24deg; }
+.lua-cheia .cadente { animation: cadente 1.1s 500ms ease-in both; }
+@keyframes cadente { 0% { opacity: 0; translate: 0 0; } 25% { opacity: 1; } 100% { opacity: 0; translate: -16rem 7rem; } }
+
+.colina { left: 0; bottom: -1px; width: 100%; }
+.colina.longe { height: 11rem; fill: var(--colina-longe); }
+.colina.meio { height: 8.5rem; fill: var(--colina-meio); }
+.colina.perto { height: 5rem; fill: var(--areia); }
+.casa { width: 2.75rem; left: 16%; bottom: 7rem; }
+.casa .parede { fill: var(--noite); }
+.casa .janela { fill: var(--ouro-claro); }
+.arte { left: 50%; top: calc(var(--alto) - 0.75rem); width: 17.5rem; translate: -50% 0; overflow: visible; transition: opacity 300ms; }
+/* com a lista na frente, só a lua fica: roupa atrás de texto atrapalha a leitura */
+[data-tela=checklist]:has(.rolou) .arte { opacity: 0; }
+.arte.bolsa { width: 6.5rem; top: calc(var(--alto) - 0.25rem); }
+.nuvem { fill: var(--linho); }
+.corda { fill: none; stroke: var(--linho); stroke-width: 1.2; }
+.pregador { fill: none; stroke: var(--ouro); stroke-width: 2.6; stroke-linecap: round; }
+.roupa { stroke: var(--cacau); stroke-width: 1.3; stroke-linejoin: round; }
+.roupa .traco { fill: none; stroke-width: 1.6; stroke-linecap: round; }
+.roupa .alca { fill: none; stroke: var(--areia); stroke-width: 6; stroke-linecap: round; }
+.ramo { width: 3.5rem; left: 0; bottom: 3rem; color: var(--ouro); }
+.ramo.direita { left: auto; right: 0; scale: -1 1; }
+
+/* ---- a folha: painéis de papel translúcido; nome, abas e filtros formam um só ---- */
+.folha, .abas .miolo, .categorias > *, #painel > .vazio { width: calc(100% - 2 * var(--margem)); padding-inline: var(--e3); background: var(--folha); }
+.folha, .abas .miolo { max-width: 72rem; }
+.resumo { margin-top: var(--janela); padding-block: var(--e4) var(--e2); border-radius: var(--raio-folha) var(--raio-folha) 0 0; text-align: center; }
+.controles { padding-block: 1px var(--e3); border-radius: 0 0 var(--raio-folha) var(--raio-folha); }
+.titulo { font: 600 var(--t-g)/1.2 var(--fonte-titulo); overflow-wrap: break-word; }
+.titulo span { display: block; }
+/* alturas inteiras: sem elas aparece um fio entre os painéis colados */
+.titulo .nome { font: italic 500 var(--t-nome)/2.5rem var(--fonte-titulo); color: var(--ouro-texto); overflow-wrap: anywhere; text-wrap: balance; }
+.titulo .nome.longo { font-size: var(--t-gg); line-height: 1.75rem; }
+.contagem { margin-top: var(--e2); font-variant-numeric: tabular-nums; }
+.contagem .extra { display: inline-block; margin-inline: var(--e2); font-size: var(--t-p); color: var(--cacau-suave); }
+.contagem .extra:empty { display: none; }
+.contagem #contagem { display: block; }
+.contagem b { font-weight: 700; }
+
+/* ---- as duas listas; ao rolar, viram uma barra opaca com uma lua pequena, sempre nítida ---- */
+.abas { position: sticky; top: 0; z-index: 2; }
+.abas .miolo { display: flex; align-items: center; box-shadow: inset 0 -2px var(--linha); }
+.abas.rolou { background: var(--papel); }
+.abas.rolou .miolo { background: none; }
+.abas button { flex: 1 1 0; align-self: stretch; min-height: 48px; padding: var(--e2) 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--cacau-suave); font-weight: 700; line-height: 1.2; cursor: pointer; transition: color var(--rapido), border-color var(--rapido); }
+.abas button:hover { color: var(--cacau); border-color: var(--areia); }
+.abas button[aria-selected=true] { color: var(--cacau); border-color: var(--cacau); }
+.abas button:focus-visible { outline-offset: -4px; }
+.mini { flex: none; width: 28px; opacity: 0; scale: 0.5; transition: opacity var(--rapido), scale 300ms var(--saida); }
+.mini .luinha { display: block; width: 28px; height: 28px; }
+.rolou .mini { opacity: 1; scale: 1; }
+.luinha .fundo { fill: var(--linho); stroke: var(--ouro); }
+.luinha .luz { fill: var(--ouro); }
+
+/* ---- avisos e filtros ---- */
+.aviso { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2) var(--e4); margin-top: var(--e4); padding: var(--e3) var(--e4); border: 1px solid var(--ouro); border-radius: var(--raio); background: var(--card); }
+.aviso button { margin-left: auto; }
+.filtros { display: flex; gap: var(--e2); margin-block: var(--e4) var(--e2); }
+.filtros button, .botao { min-height: 44px; padding: 0 var(--e4); border: 1px solid var(--borda-controle); border-radius: 999px; background: none; color: var(--cacau); font-weight: 700; font-size: var(--t-p); cursor: pointer; transition: background-color var(--rapido), color var(--rapido); }
+.filtros button:hover, .botao:hover { background: var(--linho); }
+.filtros button:active, .botao:active { background: var(--areia); }
+.filtros button[aria-pressed=true] { background: var(--cacau); border-color: var(--cacau); color: var(--papel); }
+.dica { max-width: 44rem; margin-block: var(--e3) var(--e1); font-size: var(--t-p); color: var(--cacau-suave); }
+.dica svg { width: 16px; height: 16px; vertical-align: -3px; color: var(--cacau); }
+
+/* ---- categorias e itens ---- */
+#painel { width: min(100% - 2 * var(--margem), 72rem); padding-block: var(--e3) var(--e5); }
+.categorias { display: grid; gap: var(--e3); align-items: start; }
+.categorias > *, #painel > .vazio { background: var(--folha-lista); width: auto; padding-bottom: var(--e2); border-radius: var(--raio-folha); }
+.categoria .item:last-child { border-bottom: 0; }
+@media (min-width: 46rem) { .categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .categorias { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.categoria > header { display: flex; align-items: center; gap: var(--e2); padding-block: var(--e3) var(--e2); border-bottom: 2px solid var(--cacau); }
+.categoria h2 { flex: 1; min-width: 0; font: 600 var(--t-g)/1.2 var(--fonte-titulo); color: var(--cacau); overflow-wrap: break-word; }
+.categoria .quanto { font-size: var(--t-p); color: var(--cacau-suave); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.luinha { width: 20px; height: 20px; flex: none; }
+
+.item { border-bottom: 1px solid var(--linha); }
+.linha { display: flex; align-items: center; }
+.linha label { flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: var(--e3); padding-block: var(--e2); cursor: pointer; }
+.linha input { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--borda-controle); border-radius: 7px; background: var(--card); display: grid; place-content: center; cursor: pointer; transition: background-color var(--rapido), border-color var(--rapido); }
+.linha input::after { content: ''; width: 14px; height: 14px; background: var(--papel); clip-path: polygon(12% 46%, 0 60%, 38% 96%, 100% 22%, 86% 8%, 37% 66%); transform: scale(0); transition: transform var(--rapido) var(--saida); }
+.linha label:hover input { border-color: var(--cacau); }
+.linha input:checked { background: var(--cacau); border-color: var(--cacau); }
+.linha input:checked::after { transform: scale(1); }
+/* o que falta em negrito, o que já foi resolvido em tom suave: a lista se lê de relance */
+.nome-item { min-width: 0; overflow-wrap: break-word; font-weight: 700; color: var(--noite); }
+.nome-item small, .linha input:checked + .nome-item, .dispensado .nome-item { font-weight: 400; }
+.nome-item small { display: block; font-size: var(--t-p); line-height: 1.35; color: var(--cacau-suave); }
+.linha input:checked + .nome-item { color: var(--cacau-suave); }
+.linha input:checked + .nome-item > span { text-decoration: line-through; text-decoration-color: var(--ouro); }
+
+.ver { flex: none; min-height: 44px; display: inline-flex; align-items: center; gap: var(--e1); padding: 0 var(--e2); border: 0; border-radius: var(--raio); background: none; color: var(--ouro-texto); font-size: var(--t-p); cursor: pointer; }
+.ver:hover { background: var(--linho); color: var(--cacau); }
+.ver svg { width: 16px; height: 16px; transition: transform var(--rapido) var(--saida); }
+.ver[aria-expanded=true] svg { transform: rotate(180deg); }
+
+/* não necessário: um traço no lugar do visto. Também enche a lua, mas não se confunde com "pronto" */
+.nao { flex: none; width: 44px; height: 44px; margin-right: calc(-1 * var(--e3)); display: grid; place-content: center; border: 0; border-radius: var(--raio); background: none; color: var(--borda-controle); cursor: pointer; transition: background-color var(--rapido), color var(--rapido); }
+.nao svg { width: 20px; height: 20px; }
+.nao:hover { background: var(--linho); color: var(--cacau); }
+.nao:active { background: var(--areia); }
+.nao[aria-pressed=true] { color: var(--cacau); }
+.dispensado .linha input { border-style: dashed; background: none; }
+.dispensado .linha input::after { height: 3px; background: var(--cacau-suave); clip-path: none; transform: scale(1); }
+.dispensado .nome-item { color: var(--cacau-suave); }
+
+.sugestoes { padding: 0 0 var(--e3) calc(24px + var(--e3)); }
+.sugestoes p { font-size: var(--t-p); font-weight: 700; color: var(--cacau-suave); padding-top: var(--e2); }
+.sugestoes a { display: flex; align-items: center; gap: var(--e2); min-height: 44px; padding-block: var(--e1); color: var(--cacau); text-decoration: none; }
+.sugestoes a span { min-width: 0; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ouro); }
+.sugestoes a:hover span { text-decoration-color: currentColor; }
+.sugestoes a small { color: var(--cacau-suave); font-size: var(--t-p); }
+.sugestoes a svg { width: 16px; height: 16px; flex: none; margin-left: auto; }
+
+#painel > .vazio { padding: var(--e5) var(--e4); display: grid; justify-items: start; gap: var(--e3); }
+.vazio h2 { font: 600 var(--t-gg)/1.2 var(--fonte-titulo); color: var(--cacau); }
+
+/* fim da lista: as fases da lua, como na logo */
+/* depois delas, um respiro para as colinas aparecerem */
+.fases { display: block; width: 12rem; margin: 0 auto 13rem; }
+#painel:not(.categorias) ~ .fases { visibility: hidden; }
+.fases circle { fill: var(--lua-apagada); stroke: var(--ouro-claro); }
+.fases path { fill: var(--luar); }
+.fases .fio { fill: none; stroke: var(--ouro-claro); stroke-linecap: round; }
+
+/* carregando: a forma da lista que está chegando */
+.esqueleto i { display: block; height: 52px; border-bottom: 1px solid var(--linha); background: linear-gradient(var(--linha), var(--linha)) 36px 50% / var(--l, 55%) 12px no-repeat, linear-gradient(var(--linha), var(--linha)) 0 50% / 24px 24px no-repeat; animation: respira 1.4s ease-in-out infinite alternate; }
+.esqueleto i:nth-child(even) { --l: 38%; }
+@keyframes respira { to { opacity: 0.5; } }
+
+@media (min-width: 46rem) {
+  .cabecalho .miolo { padding-block: 0; }
+  .logo { height: 96px; }
+  .palco { --lua: 21rem; --alto: 6.75rem; --janela: 9.5rem; --margem: var(--e5); }
+  .folha, .abas .miolo, .categorias > * { padding-inline: var(--e4); }
+  .resumo, .abas .miolo, .controles { max-width: 44rem; }
+  #painel { padding-top: var(--e4); }
+  .categorias { gap: var(--e4); }
+  .arte { width: 28rem; top: calc(var(--alto) - 1.25rem); }
+  .arte.bolsa { width: 9rem; top: var(--alto); }
+  .colina.longe { height: 15rem; } .colina.meio { height: 11rem; } .colina.perto { height: 6.5rem; }
+  .casa { width: 4rem; left: 13%; bottom: 10.25rem; }
+  .ramo { width: 6rem; left: 3%; bottom: 3.5rem; } .ramo.direita { right: 3%; }
+  .abas .miolo { justify-content: center; gap: var(--e4); }
+  .abas button { flex: 0 0 13rem; }
+  .filtros { justify-content: center; }
+  .dica { margin-inline: auto; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}

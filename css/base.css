@@ -1,0 +1,43 @@
+/* Hallmark · v2.0.0 · genre: editorial · shape: app screen · theme: GuardaLua, colors from the birth-prep deck · nav: logo bar and two underlined tabs · signature: a night scene whose moon fills and stars light up with progress · scope: app */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, sync and empty states come from slow Apps Script; both are drawn */
+/* waive 1, 65: Fraunces is pinned by brand.json; the linen paper, by the client's deck */
+@font-face { font-family: Fraunces; font-weight: 600; font-display: swap; src: url(../fontes/fraunces-600.woff2) format('woff2'); }
+@font-face { font-family: Fraunces; font-weight: 500; font-style: italic; font-display: swap; src: url(../fontes/fraunces-500-italico.woff2) format('woff2'); }
+@font-face { font-family: 'Nunito Sans'; font-weight: 400; font-display: swap; src: url(../fontes/nunito-400.woff2) format('woff2'); }
+@font-face { font-family: 'Nunito Sans'; font-weight: 700; font-display: swap; src: url(../fontes/nunito-700.woff2) format('woff2'); }
+
+:root {
+  /* cores da apresentação "Preparo para o Nascimento": linho, areia, cacau e ouro */
+  --linho: #EDE1D3; --papel: #F7F1E8; --card: #FFFDF8; --areia: #D9C09B; --linha: rgb(74 38 32 / 0.16);
+  --cacau: #4A2620; --cacau-suave: #5A3A31; --ouro: #B8862F; --ouro-claro: #E8C77A; --alerta: #B3261E;
+  /* o ouro tem 2,9:1 sobre o papel: só ilustração. Textos e bordas foram escurecidos para passar de
+     4,5:1 e 3:1 também sobre a folha translúcida com a noite atrás */
+  --folha: rgb(255 248 237 / 0.88); --folha-lista: rgb(255 251 244 / 0.95);
+  /* cena: nada disso leva texto direto */
+  --noite: #2B1A15; --poente: #8C5A44; --colina-longe: #5E3329; --colina-meio: #A97C5C; --luar: #F6E8C8; --lua-apagada: #3A221B;
+  --poeira: rgb(232 199 122 / 0.3); --poeira-fraca: rgb(232 199 122 / 0.22); --veu: rgb(43 26 21 / 0.6);
+
+  --ouro-texto: #6A4208; --borda-controle: #7D6246;
+
+  --fonte-titulo: Fraunces, Georgia, serif;
+  --fonte-texto: 'Nunito Sans', system-ui, sans-serif;
+  --t-p: 0.875rem; --t-m: 1rem; --t-g: 1.25rem; --t-gg: 1.5rem; --t-nome: 2.25rem;
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 40px;
+  --raio: 8px; --raio-folha: 16px;
+  --rapido: 160ms; --saida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; accent-color: var(--cacau); scrollbar-color: var(--areia) var(--papel); }
+body { margin: 0; min-height: 100dvh; background: var(--papel); color: var(--cacau); font: 400 var(--t-m)/1.5 var(--fonte-texto); font-synthesis: none; }
+[hidden] { display: none !important; }
+::selection { background: var(--ouro-claro); color: var(--cacau); }
+:focus-visible { outline: 3px solid var(--cacau); outline-offset: 2px; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+h1, h2 { text-wrap: balance; }
+/* recebe o foco só pelo código, ao trocar de tela */
+h1:focus { outline: none; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

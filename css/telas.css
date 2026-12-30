@@ -1,0 +1,70 @@
+/* Entrada, dados do bebê, confirmação de exclusão e aviso de privacidade. */
+
+/* ---- uma folha só, com a lua nascendo por trás dela ---- */
+.cartao { width: min(100% - 2 * var(--e4), 26rem); margin: 0 auto 7rem; padding: var(--e5) var(--e4); border-radius: var(--raio-folha); background: var(--folha-lista); }
+.cartao h1 { font: 600 var(--t-gg)/1.2 var(--fonte-titulo); }
+[data-tela=entrada] { --alto: 2.5rem; }
+#entrada .cartao { margin-top: 11.5rem; display: grid; justify-items: center; gap: var(--e4); text-align: center; }
+#entrada .cartao > img { width: 12rem; height: auto; }
+#bebe .cartao { margin-top: var(--janela); display: grid; gap: var(--e4); }
+.bloco { width: 100%; display: grid; justify-items: center; gap: var(--e4); }
+.cartao p { text-wrap: pretty; }
+#entrada p { text-wrap: balance; }
+.bloco ol { justify-self: stretch; margin: 0; padding: 0 0 0 var(--e5); text-align: left; }
+.bloco li + li { margin-top: var(--e2); }
+.miudo { font-size: var(--t-p); color: var(--cacau-suave); }
+a.miudo { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+#google { min-height: 44px; }
+.recado { font-weight: 700; }
+.recado:empty { display: none; }
+.erro { color: var(--alerta); }
+
+/* ---- campos ---- */
+.campo { display: grid; gap: var(--e1); }
+.campo label, .opcoes legend { font-weight: 700; }
+.campo small { font-size: var(--t-p); color: var(--cacau-suave); }
+.campo input, #embutido-link { width: 100%; min-height: 48px; padding: 0 var(--e3); border: 1px solid var(--borda-controle); border-radius: var(--raio); background: var(--card); color: var(--cacau); font: inherit; }
+.opcoes { min-width: 0; margin: 0; padding: 0; border: 0; }
+.opcoes legend { padding: 0; }
+.opcoes label { display: flex; align-items: center; gap: var(--e3); min-height: 52px; border-bottom: 1px solid var(--linha); cursor: pointer; }
+.opcoes label:last-of-type { border-bottom: 0; }
+/* a escolha é uma lua: apagada ou cheia */
+.opcoes input { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--borda-controle); border-radius: 50%; background: var(--card); cursor: pointer; transition: background-color var(--rapido), border-color var(--rapido), box-shadow var(--rapido); }
+.opcoes label:hover input { border-color: var(--cacau); }
+.opcoes input:checked { border-color: var(--cacau); background: var(--ouro-claro); box-shadow: inset 0 0 0 3px var(--cacau); }
+.opcoes label:has(:checked) { font-weight: 700; }
+
+/* ---- botões ---- */
+.botao.principal { width: 100%; min-height: 48px; border-color: var(--cacau); background: var(--cacau); color: var(--papel); font-size: var(--t-m); }
+.botao.principal:hover { background: var(--noite); }
+.botao.perigo { border-color: var(--alerta); background: var(--alerta); color: var(--card); }
+.botao.perigo:hover { background: color-mix(in srgb, var(--alerta) 85%, var(--noite)); }
+/* esperando a resposta do servidor: continua focável, e um segundo toque não envia de novo */
+.botao.botao[aria-disabled=true], .botao.botao:disabled { border-color: var(--borda-controle); background: var(--areia); color: var(--cacau-suave); cursor: progress; }
+.texto { justify-self: center; min-height: 44px; padding: 0 var(--e3); border: 0; border-radius: var(--raio); background: none; font-weight: 700; font-size: var(--t-p); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.texto:hover { background: var(--linho); }
+.texto:active { background: var(--areia); }
+
+/* ---- confirmação ---- */
+dialog { width: min(100% - 2 * var(--e4), 26rem); padding: var(--e5) var(--e4); border: 1px solid var(--borda-controle); border-radius: var(--raio-folha); background: var(--card); color: var(--cacau); }
+dialog::backdrop { background: var(--veu); }
+dialog h2 { margin-bottom: var(--e3); font: 600 var(--t-gg)/1.2 var(--fonte-titulo); }
+dialog .recado { margin-top: var(--e3); }
+.botoes { display: flex; flex-wrap: wrap; gap: var(--e3); margin-top: var(--e5); }
+.botoes .botao { flex: 1 1 11.5rem; }
+
+/* ---- aviso de privacidade: página de leitura, sem a cena ---- */
+.leitura { width: min(100% - 2 * var(--e4), 40rem); margin: var(--e6) auto; }
+.leitura h1 { font: 600 var(--t-nome)/1.15 var(--fonte-titulo); overflow-wrap: break-word; }
+.leitura h2 { margin: var(--e6) 0 var(--e2); font: 600 var(--t-g)/1.2 var(--fonte-titulo); }
+.leitura p, .leitura li { text-wrap: pretty; }
+.leitura p + p, .leitura h1 + p { margin-top: var(--e3); }
+.leitura ul { display: grid; gap: var(--e2); padding-left: var(--e4); list-style: disc; }
+.leitura li::marker { color: var(--ouro); }
+.leitura a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--ouro); }
+
+@media (min-width: 46rem) {
+  .cartao { padding: var(--e5); }
+  [data-tela=entrada] { --alto: 3rem; }
+  #entrada .cartao { margin-top: 16rem; }
+}
